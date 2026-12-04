@@ -6,19 +6,28 @@ proof terms (formal_dag_edges.txt, written by formal_dag.lean), merged per box; 
 differ from them, or if a statement of the challenge is in no box. An asterisk marks a box one of whose statements
 uses a cited theorem (a named axiom of Cited.lean), computed per statement; since run 20261205-greene there are
 no named axioms, so no dashed box and no asterisk is drawn.
+The figure for the README of the companion repository adds two grey boxes for the cited results that the
+formalisation proves as auxiliary theorems (Greene's theorem and tau(G) = N(C(G))), with the arrows of the AUX lines
+of formal_dag_edges.txt, and has no caption.
 Usage: python3 formal_dag_tikz.py RUN-TAG  (then: pdflatex formal_dag.tex)
        python3 formal_dag_tikz.py --paper     (writes the figure into ../paper.tex between the markers
                                                "% BEGIN formal DAG" and "% END formal DAG", titles by \\ref)
+       python3 formal_dag_tikz.py --readme OUT.tex   (the README figure, a standalone document)
 """
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-CHALLENGE = ROOT / "ComparatorChallenges/InfoSetsMod8Challenge.lean"
+# the challenge: in CodingTheoryLib (verification/ is papers/infosets_mod8/verification) or in the companion
+# repository (verification/ next to lean/)
+CHALLENGE = next((p for p in (HERE.parents[2] / "ComparatorChallenges/InfoSetsMod8Challenge.lean",
+                              HERE.parent / "lean/ComparatorChallenges/InfoSetsMod8Challenge.lean") if p.exists()), None)
+if CHALLENGE is None:
+    sys.exit("InfoSetsMod8Challenge.lean not found")
 PAPER = "--paper" in sys.argv[1:]
-RUN = next((a for a in sys.argv[1:] if a != "--paper"), "(not yet run)")
+README = sys.argv[sys.argv.index("--readme") + 1] if "--readme" in sys.argv[1:-1] else None
+RUN = next((a for a in sys.argv[1:] if not a.startswith("--") and a != README), "(not yet run)")
 DX, DY = 4.0, 2.5
 HW = 1.49  # half width of a box
 
@@ -66,6 +75,16 @@ ROUTES = [  # (used, user, path)
     ("K", "M", "(K) -- (M)"), ("K", "N", "(K.south west) -- ([xshift=6mm]N.north)"),
     ("K", "O", "(K.south east) -- ([xshift=-6mm]O.north)"), ("F", "N", "(F) -- (N)"),
 ]
+# README figure only: cited results proved as auxiliary theorems (column, row, title, description, Lean theorem);
+# Remark 7.4, which has no arrows, moves to make room for Greene's theorem next to Corollary 1.5
+AUX_BOXES = {
+    "X": (0, 2, r"Greene's theorem", r"$W_\cC(1,\mathrm{i})$ and $T_M(\mathrm{i},-\mathrm{i})$\\\texttt{Greene.lean}",
+          "greene"),
+    "Y": (3, 4, r"Spanning trees", r"$\tau(\Gamma)=N(\cC(\Gamma))$\\\texttt{SpanningTrees.lean}",
+          "numSpanningTrees_eq_N"),
+}
+AUX_ROUTES = [("X", "L", "(X) -- (L)"), ("Y", "O", "(Y) -- (O)")]
+README_MOVE = {"Q": (0, 4)}
 # titles and cited-box texts used in the paper (cross-references instead of numbers)
 PAPER_TITLES = {
     "A": r"Lemma~\ref{lem:dc}", "B": r"Lemma~\ref{lem:char}", "C": r"Lemmas~\ref{lem:lcd},~\ref{lem:W}",
@@ -118,7 +137,27 @@ def computed():
     return red, cited, len(cited_stmts), len(names), len(stmt_edges)
 
 
-def tikz(cited_users, paper=False):
+def reduce(edges, nodes):
+    R = reach_all({n: {b for a, b in edges if a == n} for n in nodes})
+    return {(a, b) for a, b in edges if not any(c != b and b in R[c] for c in R[a])}
+
+
+def readme_edges(red):
+    """Box arrows of the README figure: the arrows of the paper's figure and those of the AUX lines (uses that touch
+    an auxiliary theorem), transitively reduced together."""
+    box = {v[4]: g for g, v in AUX_BOXES.items()}
+    lines = [p for p in (l.split() for l in (HERE / "formal_dag_edges.txt").read_text().splitlines()) if p]
+    aux = [(p[1], p[2]) for p in lines if p[0] == "AUX"]
+    assert {box[t] for t in box} <= {box.get(u) or box.get(v) for u, v in aux}, "AUX lines missing: run formal_dag.lean"
+    edges = set(red)
+    for user, used in aux:
+        a, b = box.get(used) or GROUP[used], box.get(user) or GROUP[user]
+        if a != b:
+            edges.add((a, b))
+    return reduce(edges, list(BOXES) + list(AUX_BOXES))
+
+
+def tikz(cited_users, paper=False, readme=False):
     L = ["".join(rf"\definecolor{{dag{k}}}{{HTML}}{{{v}}}" for k, v in COLOURS.items()) + "%",
          r"""\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{9.4}\selectfont,
   box/.style={rectangle,rounded corners=2pt,align=flush center,text width=2.95cm,minimum height=1.25cm,inner sep=2.5pt,
@@ -126,6 +165,8 @@ def tikz(cited_users, paper=False):
   arr/.style={-{Stealth[length=1.8mm,width=1.3mm]},line width=.6pt,draw=black!60,rounded corners=2pt},
   astmark/.style={anchor=south west,inner sep=0.6pt,font=\fontsize{9}{9}\selectfont}]"""]
     for g, (c, r, col, title, desc, _) in BOXES.items():
+        if readme and g in README_MOVE:
+            c, r = README_MOVE[g]
         x, y = px(c), py(r)
         if paper:
             if col == "c":
@@ -141,7 +182,11 @@ def tikz(cited_users, paper=False):
         L.append(rf"\node[box,draw=dag{col},{lw},fill=dag{col}!8] ({g}) at ({x:.2f},{y:.2f}) {{{head}\\{desc}}};")
         if g in cited_users:
             L.append(rf"\node[astmark] at ([xshift=-0.4pt,yshift=-1.6pt]{g}.north east) {{$\ast$}};")
-    for a, b, path in ROUTES:
+    if readme:
+        for g, (c, r, title, desc, _) in AUX_BOXES.items():
+            L.append(rf"\node[box,draw=black!45,fill=black!4] ({g}) at ({px(c):.2f},{py(r):.2f}) "
+                     rf"{{\textbf{{{title}}}\\{desc}}};")
+    for a, b, path in ROUTES + (AUX_ROUTES if readme else []):
         L.append(rf"\draw[arr] {path};")
     L.append(r"\end{tikzpicture}")
     return "\n".join(L)
@@ -171,13 +216,26 @@ Lean Comparator, run """ + RUN + ".")
 
 \medskip
 \raggedright
-{\fontsize{8}{9.6}\selectfont \textbf{Dependencies among the formal proofs} of \emph{The number of information sets of a
-binary code modulo $8$}. Each box holds the Lean statements of the results named in it (""" + str(nstat) + r""" statements in
+{\fontsize{8}{9.6}\selectfont \textbf{Dependencies among the formal proofs} of \emph{The number of bases of a binary
+matroid modulo $8$ in terms of invariants of its code}. Each box holds the Lean statements of the results named in it (""" + str(nstat) + r""" statements in
 all); an arrow means that a proof uses a statement of the box it starts from (the transitive reduction of the uses read
 off the Lean proof terms). """ + axioms_sentence + r"""\par}
 \end{minipage}
 \end{document}
 """)
+    if README:
+        aux = readme_edges(red)
+        drawn = {(a, b) for a, b, _ in ROUTES + AUX_ROUTES}
+        assert drawn == aux, f"README arrows differ from the proof terms: missing {aux - drawn}, extra {drawn - aux}"
+        Path(README).write_text(r"""\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\cC}{\mathcal C}
+\begin{document}
+""" + tikz(cited_users, readme=True) + "\n\\end{document}\n")
+        print(f"{README}: {len(BOXES) + len(AUX_BOXES)} boxes, {len(drawn)} arrows")
+        return
     if PAPER:
         tex = HERE.parent / "paper.tex"
         text = tex.read_text()

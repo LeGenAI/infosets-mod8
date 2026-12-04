@@ -95,4 +95,11 @@ EDGE rem_7_3 rem_2_5_1
 EDGE rem_7_3 thm_1_1
 EDGE rem_7_3 lem_2_4_beta
 EDGE rem_7_3 rem_2_5_0
+AUX cor_1_5_i greene
+AUX cor_1_5_ii greene
+AUX cor_1_5_b0 greene
+AUX cor_1_5_b1 greene
+AUX cor_6_5_a numSpanningTrees_eq_N
+AUX cor_6_5_b numSpanningTrees_eq_N
+AUX cor_6_5_c numSpanningTrees_eq_N
 DONE

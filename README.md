@@ -30,11 +30,21 @@ Table 1 of the paper: $N$ counted by enumeration, and $N$ modulo $8$ from the co
 
 ## Dependencies among the formal proofs
 
-Figure A.1 of the paper. An arrow points from a box to a box whose formal proofs use one of its Lean statements, as
-read off the proof terms (`verification/formal_dag.lean`). Arrows implied by other arrows are omitted, and the thick
-frame marks Theorem 1.1.
+Figure A.1 of the paper, with two more boxes. An arrow points from a box to a box whose formal proofs use one of its
+Lean statements, as read off the proof terms (`verification/formal_dag.lean`). Arrows implied by other arrows are
+omitted, and the thick frame marks Theorem 1.1.
 
-![Figure A.1: dependencies among the formal proofs](figures/figure1_dag.png)
+The colour of a box gives the section of the paper in which its results are stated: green for Theorem 1.1, blue for
+the corollaries of Section 1, grey-blue for Section 2, mauve for Section 3, orange for Section 4, purple for Section 6
+and olive for Section 7. A box that names both a section and a corollary has the colour of the corollary.
+
+The two grey boxes are cited results that the formalisation proves as auxiliary theorems. They are not among the 54
+statements. The first is Greene's theorem, which Corollary 1.5 uses
+(`lean/CodingTheoryLib/research/InfoSetsMod8/Greene.lean`). The second is the identity
+$\tau(\Gamma) = N(\mathcal C(\Gamma))$, that is, the bases of the cycle matroid of a connected graph are its spanning
+trees, which Corollary 6.5 uses (`lean/CodingTheoryLib/research/InfoSetsMod8/SpanningTrees.lean`).
+
+![Dependencies among the formal proofs: Figure A.1 of the paper with the two auxiliary theorems](figures/figureA1_dag.png)
 
 ## Formal verification (`lean/`)
 

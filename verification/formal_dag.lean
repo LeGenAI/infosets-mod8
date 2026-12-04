@@ -8,8 +8,10 @@ every auxiliary declaration defined in a module of the project (`CodingTheoryLib
 another certified statement (a direct edge) or at an axiom of `InfoSetsMod8.Cited` (there are none since run
 `20261205-greene`: `Cited.lean` is removed, and no `CITED` lines are printed).
 Mathlib is not entered.
+A second pass adds the two cited results that the formalisation proves as auxiliary theorems, `greene` and
+`numSpanningTrees_eq_N`, to the nodes and prints the direct edges that touch them; they are not certified statements.
 Run from `lean/`: `lake env lean ../verification/formal_dag.lean`.
-Output lines: `EDGE <user> <used>` and `CITED <user> <axiom>`.
+Output lines: `EDGE <user> <used>`, `CITED <user> <axiom>` and, from the second pass, `AUX <user> <used>`.
 -/
 
 open Lean Elab Command
@@ -23,6 +25,9 @@ def nodeIds : List String :=
    "lem_4_1_c", "lem_4_2", "lem_4_3", "cor_6_1", "cor_6_1_selfdual", "cor_6_2", "cor_6_2_particular",
    "cor_6_3", "cor_6_4", "cutSpace_dim", "cor_6_5_a", "cor_6_5_b", "cor_6_5_c", "rem_7_1", "rem_7_3",
    "rem_7_4"]
+
+/-- Greene's theorem at `(1, i)` and the identity `τ(Γ) = N(C(Γ))` for connected graphs. -/
+def auxIds : List String := ["greene", "numSpanningTrees_eq_N"]
 
 def formalName (s : String) : Name := (`InfoSetsMod8.Formal).str s
 
@@ -71,4 +76,15 @@ run_cmd do
       IO.println s!"EDGE {n} {d.componentsRev.head!}"
     for c in cited.toList do
       IO.println s!"CITED {n} {c}"
+  let aux : NameSet := auxIds.foldl (fun s n => s.insert (formalName n)) {}
+  let nodes2 : NameSet := auxIds.foldl (fun s n => s.insert (formalName n)) nodes
+  for n in nodeIds ++ auxIds do
+    let nm := formalName n
+    unless env.contains nm do
+      logInfo m!"MISSING {nm}"
+      continue
+    let (deps, _) := collect env nodes2 nm
+    for d in deps.toList do
+      if aux.contains nm || aux.contains d then
+        IO.println s!"AUX {n} {d.componentsRev.head!}"
   IO.println "DONE"
