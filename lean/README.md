@@ -1,0 +1,37 @@
+# Formal verification: the number of information sets of a binary code modulo 8
+
+Lean 4 formalisation of the paper *The number of information sets of a binary code modulo 8* (J.-H. Baek and
+J.-L. Kim): Theorem 1.1 and equation (2), Corollaries 1.2, 1.4, 1.5 and 6.1–6.5, Lemmas 2.1–2.4, 3.1 and 4.1–4.3, the
+formula $N(C) = T_M(1,1)$, the dimension of the cut space, and Remarks 2.5, 3.2(1), 7.1, 7.3 and 7.4 (54 statements).
+
+* Lean `leanprover/lean4:v4.29.0-rc6`, Mathlib `1ea3462986d06c85c98fb18c10082274043405e4` (pinned in `lakefile.lean` and `lake-manifest.json`).
+* `lake exe cache get && lake build` builds the default target, which contains no `sorry`.
+* `lake env lean ComparatorChallenges/InfoSetsMod8Audit.lean` prints the axioms of every statement.
+
+## Layout
+
+| path | content |
+|---|---|
+| `CodingTheoryLib/research/InfoSetsMod8/Defs.lean` | definitions: codes over $\mathbb F_2$, information sets, the hull and the invariants of Theorem 1.1, the weight enumerator at $(1,i)$, the Tutte polynomial, cut spaces and spanning trees |
+| `CodingTheoryLib/research/InfoSetsMod8/Cited.lean` | the two cited theorems, as named axioms |
+| `CodingTheoryLib/research/InfoSetsMod8/*.lean` | the proofs, in namespace `InfoSetsMod8.Formal` |
+| `ComparatorChallenges/InfoSetsMod8Challenge.lean` | the statements, written from the paper, with `sorry` (input of the Comparator) |
+| `ComparatorChallenges/InfoSetsMod8Solution.lean` | the same statements, proved |
+| `ComparatorChallenges/InfoSetsMod8.json`, `InfoSetsMod8Cited.json` | the two Comparator suites: standard axioms only, and standard axioms with the two cited ones |
+| `ComparatorChallenges/InfoSetsMod8Audit.lean` | `#print axioms` for every statement |
+
+## Where the formal proofs take another route
+
+* Remark 7.3, last clause (the right-hand side of (1) is unchanged under $C \mapsto C^\perp$): derived from Theorem 1.1
+  for $C$ and $C^\perp$ and $N(C^\perp) = N(C)$, not by the direct computation of the remark.
+* Corollary 6.4: derived from Corollary 1.2(a) through the orthonormal rows of $G$ directly, not through Lemma 2.3(a).
+* Remark 3.2(1): the congruence (6) is proved for every integer matrix whose rows are linearly independent modulo 2,
+  without using that the entries are $0$ and $1$.
+
+## Comparator
+
+The statements were checked with the Comparator (`lake env comparator ComparatorChallenges/InfoSetsMod8.json` and
+`...Cited.json`), which replays the proofs in the Lean kernel and checks that the proved statements coincide with the
+challenge statements and use only the permitted axioms. Receipts: `../verification/CERTIFICATES.md` and
+`../verification/linux-comparator-20261204-docfix/`. `SHA256SUMS` lists the hashes of the source files of this package; they are
+the hashes recorded before and after the certified run (`sources.sha256` there).

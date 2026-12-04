@@ -1,0 +1,282 @@
+### environment
+2026-12-04T00:47:33Z
+Linux 7.0.0-38-generic x86_64 GNU/Linux
+Lean (version 4.29.0-rc6, x86_64-unknown-linux-gnu, commit 00659f8e6071d7e46131ed643bf8003b99b044e9, Release)
+1b7b27b0233fd75672eeb777fec1c35257f1fb111acbb9cbcb2d0674a7b2c154  .comparator-bin/comparator
+6ada66a06669e8994e174a7271af2db636308e55a0d6ec896cc7d326b46727f6  .comparator-bin/landrun
+293e221ed1b515de1aeaf06d2fe8f3f919f0b75f1e4d3b228f43f53d576501ea  .comparator-bin/lean4export
+c0c5a52d2aff92b457c3e5ed4a68c1ebc5795809
+1ea3462986d06c85c98fb18c10082274043405e4
+### sources before
+CodingTheoryLib/research/InfoSetsMod8/Basic.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Brown.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/CharVec.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Cited.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Corollaries.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Defs.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Det.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Duality.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/MacWilliams.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Main.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Minors.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Mobius.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/OrthBasis.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Section4.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Section4LCD.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Section6.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Section6Matrix.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Tripartition.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Tutte.lean: 성공
+ComparatorChallenges/InfoSetsMod8Audit.lean: 성공
+ComparatorChallenges/InfoSetsMod8Challenge.lean: 성공
+ComparatorChallenges/InfoSetsMod8Solution.lean: 성공
+ComparatorChallenges/InfoSetsMod8.json: 성공
+ComparatorChallenges/InfoSetsMod8Cited.json: 성공
+### build
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:292:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:299:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:306:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:322:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:338:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:345:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:349:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:358:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:365:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:372:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:381:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:386:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:402:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:413:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:423:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:430:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:443:8: declaration uses `sorry`
+✔ [8219/8220] Built CodingTheoryLib.research.InfoSetsMod8.Section6Matrix (3.0s)
+✔ [8220/8220] Built ComparatorChallenges.InfoSetsMod8Solution (3.7s)
+Build completed successfully (8220 jobs).
+### axioms
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+'InfoSetsMod8.thm_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.thm_1_1_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.thm_1_1_welldef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_2_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_2_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_2_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_2_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_2_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_4_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_4_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_4_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.tutte_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_1_5_i' depends on axioms: [propext, Classical.choice, Quot.sound, InfoSetsMod8.Cited.greene]
+'InfoSetsMod8.cor_1_5_ii' depends on axioms: [propext, Classical.choice, Quot.sound, InfoSetsMod8.Cited.greene]
+'InfoSetsMod8.cor_1_5_b0' depends on axioms: [propext, Classical.choice, Quot.sound, InfoSetsMod8.Cited.greene]
+'InfoSetsMod8.cor_1_5_b1' depends on axioms: [propext, Classical.choice, Quot.sound, InfoSetsMod8.Cited.greene]
+'InfoSetsMod8.lem_2_1_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_1_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_1_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_2_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_2_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_2_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_2_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_3_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_3_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_3_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_2_4_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.rem_2_5_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.rem_2_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.rem_2_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.rem_2_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.rem_3_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_4_1_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_4_1_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_4_1_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_4_1_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_4_1_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.lem_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_6_1_selfdual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_6_2_particular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cutSpace_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.cor_6_5_a' depends on axioms: [propext, Classical.choice, Quot.sound, InfoSetsMod8.Cited.spanningTrees]
+'InfoSetsMod8.cor_6_5_b' depends on axioms: [propext, Classical.choice, Quot.sound, InfoSetsMod8.Cited.spanningTrees]
+'InfoSetsMod8.cor_6_5_c' depends on axioms: [propext, Classical.choice, Quot.sound, InfoSetsMod8.Cited.spanningTrees]
+'InfoSetsMod8.rem_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.rem_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoSetsMod8.rem_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+### comparator: standard axioms
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Building ComparatorChallenges.InfoSetsMod8Challenge
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [8202/8202] Replayed ComparatorChallenges.InfoSetsMod8Challenge
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:35:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:42:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:49:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:55:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:61:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:67:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:72:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:76:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:80:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:84:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:89:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:95:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:99:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:105:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:117:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:124:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:132:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:137:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:142:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:149:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:156:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:164:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:172:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:179:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:192:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:197:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:202:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:212:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:221:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:228:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:234:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:242:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:253:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:260:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:268:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:278:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:285:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:292:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:299:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:306:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:322:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:338:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:345:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:349:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:358:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:365:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:372:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:381:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:386:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:402:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:413:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:423:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:430:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:443:8: declaration uses `sorry`
+Build completed successfully (8202 jobs).
+Exporting #[InfoSetsMod8.thm_1_1, InfoSetsMod8.thm_1_1_sum, InfoSetsMod8.thm_1_1_welldef, InfoSetsMod8.cor_1_2_a, InfoSetsMod8.cor_1_2_b, InfoSetsMod8.cor_1_2_c, InfoSetsMod8.cor_1_2_d, InfoSetsMod8.cor_1_2_e, InfoSetsMod8.cor_1_4_i, InfoSetsMod8.cor_1_4_ii, InfoSetsMod8.cor_1_4_iii, InfoSetsMod8.tutte_one_one, InfoSetsMod8.lem_2_1_i, InfoSetsMod8.lem_2_1_ii, InfoSetsMod8.lem_2_1_iii, InfoSetsMod8.lem_2_2_a, InfoSetsMod8.lem_2_2_b, InfoSetsMod8.lem_2_2_c, InfoSetsMod8.lem_2_2_d, InfoSetsMod8.lem_2_3_a, InfoSetsMod8.lem_2_3_b, InfoSetsMod8.lem_2_3_c, InfoSetsMod8.lem_2_4, InfoSetsMod8.lem_2_4_beta, InfoSetsMod8.rem_2_5_0, InfoSetsMod8.rem_2_5_1, InfoSetsMod8.rem_2_5_2, InfoSetsMod8.rem_2_5_3, InfoSetsMod8.lem_3_1, InfoSetsMod8.rem_3_2_1, InfoSetsMod8.lem_4_1_pre, InfoSetsMod8.lem_4_1_count, InfoSetsMod8.lem_4_1_a, InfoSetsMod8.lem_4_1_b, InfoSetsMod8.lem_4_1_c, InfoSetsMod8.lem_4_2, InfoSetsMod8.lem_4_3, InfoSetsMod8.cor_6_1, InfoSetsMod8.cor_6_1_selfdual, InfoSetsMod8.cor_6_2, InfoSetsMod8.cor_6_2_particular, InfoSetsMod8.cor_6_3, InfoSetsMod8.cor_6_4, InfoSetsMod8.cutSpace_dim, InfoSetsMod8.rem_7_1, InfoSetsMod8.rem_7_3, InfoSetsMod8.rem_7_4, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from ComparatorChallenges.InfoSetsMod8Challenge
+Building ComparatorChallenges.InfoSetsMod8Solution
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [8209/8219] Replayed CodingTheoryLib.research.InfoSetsMod8.Det
+warning: CodingTheoryLib/research/InfoSetsMod8/Det.lean:376:58: unused variable `h01`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8219 jobs).
+Exporting #[InfoSetsMod8.thm_1_1, InfoSetsMod8.thm_1_1_sum, InfoSetsMod8.thm_1_1_welldef, InfoSetsMod8.cor_1_2_a, InfoSetsMod8.cor_1_2_b, InfoSetsMod8.cor_1_2_c, InfoSetsMod8.cor_1_2_d, InfoSetsMod8.cor_1_2_e, InfoSetsMod8.cor_1_4_i, InfoSetsMod8.cor_1_4_ii, InfoSetsMod8.cor_1_4_iii, InfoSetsMod8.tutte_one_one, InfoSetsMod8.lem_2_1_i, InfoSetsMod8.lem_2_1_ii, InfoSetsMod8.lem_2_1_iii, InfoSetsMod8.lem_2_2_a, InfoSetsMod8.lem_2_2_b, InfoSetsMod8.lem_2_2_c, InfoSetsMod8.lem_2_2_d, InfoSetsMod8.lem_2_3_a, InfoSetsMod8.lem_2_3_b, InfoSetsMod8.lem_2_3_c, InfoSetsMod8.lem_2_4, InfoSetsMod8.lem_2_4_beta, InfoSetsMod8.rem_2_5_0, InfoSetsMod8.rem_2_5_1, InfoSetsMod8.rem_2_5_2, InfoSetsMod8.rem_2_5_3, InfoSetsMod8.lem_3_1, InfoSetsMod8.rem_3_2_1, InfoSetsMod8.lem_4_1_pre, InfoSetsMod8.lem_4_1_count, InfoSetsMod8.lem_4_1_a, InfoSetsMod8.lem_4_1_b, InfoSetsMod8.lem_4_1_c, InfoSetsMod8.lem_4_2, InfoSetsMod8.lem_4_3, InfoSetsMod8.cor_6_1, InfoSetsMod8.cor_6_1_selfdual, InfoSetsMod8.cor_6_2, InfoSetsMod8.cor_6_2_particular, InfoSetsMod8.cor_6_3, InfoSetsMod8.cor_6_4, InfoSetsMod8.cutSpace_dim, InfoSetsMod8.rem_7_1, InfoSetsMod8.rem_7_3, InfoSetsMod8.rem_7_4, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from ComparatorChallenges.InfoSetsMod8Solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+### comparator: cited axioms
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Building ComparatorChallenges.InfoSetsMod8Challenge
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [8202/8202] Replayed ComparatorChallenges.InfoSetsMod8Challenge
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:35:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:42:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:49:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:55:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:61:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:67:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:72:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:76:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:80:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:84:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:89:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:95:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:99:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:105:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:117:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:124:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:132:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:137:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:142:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:149:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:156:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:164:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:172:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:179:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:192:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:197:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:202:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:212:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:221:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:228:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:234:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:242:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:253:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:260:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:268:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:278:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:285:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:292:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:299:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:306:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:322:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:338:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:345:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:349:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:358:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:365:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:372:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:381:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:386:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:402:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:413:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:423:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:430:8: declaration uses `sorry`
+warning: ComparatorChallenges/InfoSetsMod8Challenge.lean:443:8: declaration uses `sorry`
+Build completed successfully (8202 jobs).
+Exporting #[InfoSetsMod8.cor_1_5_i, InfoSetsMod8.cor_1_5_ii, InfoSetsMod8.cor_1_5_b0, InfoSetsMod8.cor_1_5_b1, InfoSetsMod8.cor_6_5_a, InfoSetsMod8.cor_6_5_b, InfoSetsMod8.cor_6_5_c, propext, Quot.sound, Classical.choice, InfoSetsMod8.Cited.greene, InfoSetsMod8.Cited.spanningTrees, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from ComparatorChallenges.InfoSetsMod8Challenge
+Building ComparatorChallenges.InfoSetsMod8Solution
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [8209/8219] Replayed CodingTheoryLib.research.InfoSetsMod8.Det
+warning: CodingTheoryLib/research/InfoSetsMod8/Det.lean:376:58: unused variable `h01`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8219 jobs).
+Exporting #[InfoSetsMod8.cor_1_5_i, InfoSetsMod8.cor_1_5_ii, InfoSetsMod8.cor_1_5_b0, InfoSetsMod8.cor_1_5_b1, InfoSetsMod8.cor_6_5_a, InfoSetsMod8.cor_6_5_b, InfoSetsMod8.cor_6_5_c, propext, Quot.sound, Classical.choice, InfoSetsMod8.Cited.greene, InfoSetsMod8.Cited.spanningTrees, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from ComparatorChallenges.InfoSetsMod8Solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+### sources after
+CodingTheoryLib/research/InfoSetsMod8/Basic.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Brown.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/CharVec.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Cited.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Corollaries.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Defs.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Det.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Duality.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/MacWilliams.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Main.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Minors.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Mobius.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/OrthBasis.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Section4.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Section4LCD.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Section6.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Section6Matrix.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Tripartition.lean: 성공
+CodingTheoryLib/research/InfoSetsMod8/Tutte.lean: 성공
+ComparatorChallenges/InfoSetsMod8Audit.lean: 성공
+ComparatorChallenges/InfoSetsMod8Challenge.lean: 성공
+ComparatorChallenges/InfoSetsMod8Solution.lean: 성공
+ComparatorChallenges/InfoSetsMod8.json: 성공
+ComparatorChallenges/InfoSetsMod8Cited.json: 성공
+### completed
+2026-12-04T00:49:26Z

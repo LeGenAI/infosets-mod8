@@ -1,0 +1,12 @@
+n=1 codes=2 (LCD 2, hull dim 1 0, hull dim >=2 0) failures=0
+n=2 codes=5 (LCD 4, hull dim 1 1, hull dim >=2 0) failures=0
+n=3 codes=16 (LCD 10, hull dim 1 6, hull dim >=2 0) failures=0
+n=4 codes=67 (LCD 38, hull dim 1 26, hull dim >=2 3) failures=0
+n=5 codes=374 (LCD 194, hull dim 1 150, hull dim >=2 30) failures=0
+n=6 codes=2825 (LCD 1378, hull dim 1 1162, hull dim >=2 285) failures=0
+n=7 codes=29212 (LCD 13570, hull dim 1 12222, hull dim >=2 3420) failures=0
+n=8 codes=417199 (LCD 188546, hull dim 1 174302, hull dim >=2 54351) failures=0
+n=9 codes=8283458 (LCD 3664898, hull dim 1 3460350, hull dim >=2 1158210) failures=0
+n=10 codes=229755605 (LCD 100027906, hull dim 1 96260734, hull dim >=2 33466965) failures=0
+total codes=238488763 failures=0
+./exhaustive 10  1103.12s user 4.74s system 99% cpu 18:33.64 total

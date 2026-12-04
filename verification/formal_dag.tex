@@ -1,0 +1,64 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\cC}{\mathcal C}
+\begin{document}
+\begin{minipage}{15.6cm}
+\centering
+\definecolor{dagS1}{HTML}{4A6FA5}\definecolor{dagS2}{HTML}{5C6F8A}\definecolor{dagS3}{HTML}{8A5C7A}\definecolor{dagS4}{HTML}{B5651D}\definecolor{dagM}{HTML}{2E7D5B}\definecolor{dagS6}{HTML}{6A4C93}\definecolor{dagS7}{HTML}{7A7A3A}%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{9.4}\selectfont,
+  box/.style={rectangle,rounded corners=2pt,align=flush center,text width=2.95cm,minimum height=1.25cm,inner sep=2.5pt,
+    line width=.6pt},
+  arr/.style={-{Stealth[length=1.8mm,width=1.3mm]},line width=.6pt,draw=black!60,rounded corners=2pt},
+  astmark/.style={anchor=south west,inner sep=0.6pt,font=\fontsize{9}{9}\selectfont}]
+\node[box,draw=dagS2,line width=.6pt,fill=dagS2!8] (A) at (0.00,0.00) {\textbf{Lemma 2.1}\\puncturing and\\shortening};
+\node[box,draw=dagS2,line width=.6pt,fill=dagS2!8] (B) at (4.00,0.00) {\textbf{Lemma 2.2}\\characteristic\\vectors $R(\cC)$};
+\node[box,draw=dagS2,line width=.6pt,fill=dagS2!8] (C) at (8.00,0.00) {\textbf{Lemmas 2.3, 2.4}\\$W_\cC(1,\mathrm{i})$ and the\\Brown invariant $\beta$};
+\node[box,draw=dagS4,line width=.6pt,fill=dagS4!8] (G) at (12.00,0.00) {\textbf{Lemma 4.1}\\one step for a\\nonzero hull};
+\node[box,draw=dagS4,line width=.6pt,fill=dagS4!8] (H) at (12.00,-2.50) {\textbf{Lemmas 4.2, 4.3}\\one step for\\an LCD code};
+\node[box,draw=dagS2,line width=.6pt,fill=dagS2!8] (D) at (0.00,-2.50) {\textbf{Remark 2.5}\\principal\\tripartition};
+\node[box,draw=dagS7,line width=.6pt,fill=dagS7!8] (S) at (4.00,-2.50) {\textbf{Remark 7.3}\\duality $\cC\mapsto\cC^\perp$};
+\node[box,draw=dagM,line width=1.2pt,fill=dagM!8] (T) at (8.00,-2.50) {\textbf{Theorem 1.1}\\\textbf{Equation (2)}\\$N(\cC)$ modulo $8$};
+\node[box,draw=dagS7,line width=.6pt,fill=dagS7!8] (Q) at (0.00,-10.00) {\textbf{Remark 7.4}\\M\"obius formula;\\modulo $8$ and $16$};
+\node[box,draw=dagS1,line width=.6pt,fill=dagS1!8] (L) at (4.00,-5.00) {\textbf{Section 2.4}\\\textbf{Corollary 1.5}\\the Tutte value\\$T_M(\mathrm{i},-\mathrm{i})$};
+\node[astmark] at ([xshift=-0.4pt,yshift=-1.6pt]L.north east) {$\ast$};
+\node[box,draw=dagS1,line width=.6pt,fill=dagS1!8] (K) at (8.00,-5.00) {\textbf{Corollaries 1.2,~1.4}\\small hulls;\\$N(\cC)$ modulo $4$};
+\node[box,draw=dagS7,line width=.6pt,fill=dagS7!8] (R) at (12.00,-5.00) {\textbf{Remark 7.1}\\divisibility\\by $2$, $4$, $8$};
+\node[box,draw=black!45,dashed,fill=black!3,text=black!75] (X1) at (0.00,-5.00) {\itshape Greene's\\theorem [Gre76]};
+\node[box,draw=dagS6,line width=.6pt,fill=dagS6!8] (M) at (8.00,-7.50) {\textbf{Corollaries 6.1,~6.2}\\self-orthogonal and\\self-dual codes};
+\node[box,draw=dagS3,line width=.6pt,fill=dagS3!8] (F) at (0.00,-7.50) {\textbf{Lemma 3.1}\\\textbf{Remark 3.2(1)}\\$\det(GG^\top)$\\modulo $8$};
+\node[box,draw=dagS6,line width=.6pt,fill=dagS6!8] (N) at (4.00,-7.50) {\textbf{Corollaries 6.3,~6.4}\\Arf invariant;\\orthonormal $0/1$\\matrices};
+\node[box,draw=dagS6,line width=.6pt,fill=dagS6!8] (O) at (12.00,-7.50) {\textbf{Section 6.4}\\\textbf{Corollary 6.5}\\spanning trees\\$\tau(\Gamma)$ modulo $8$};
+\node[astmark] at ([xshift=-0.4pt,yshift=-1.6pt]O.north east) {$\ast$};
+\node[box,draw=black!45,dashed,fill=black!3,text=black!75] (X2) at (12.00,-10.00) {\itshape bases of a graphic\\matroid are the\\spanning trees [Oxl11]};
+\draw[arr] (A) -- (D);
+\draw[arr] (A.south east) -- ([xshift=-9mm]T.north);
+\draw[arr] (B.south east) -- ([xshift=-4mm]T.north);
+\draw[arr] (C) -- (T);
+\draw[arr] (G.south west) -- ([xshift=6mm]T.north);
+\draw[arr] (H) -- (T);
+\draw[arr] (D) -- (S);
+\draw[arr] (T) -- (S);
+\draw[arr] (D.south east) -- ([xshift=-6mm]L.north);
+\draw[arr] (T) -- (K);
+\draw[arr] (K) -- (L);
+\draw[arr] (X1) -- (L);
+\draw[arr] (K) -- (R);
+\draw[arr] (K) -- (M);
+\draw[arr] (K.south west) -- ([xshift=6mm]N.north);
+\draw[arr] (K.south east) -- ([xshift=-6mm]O.north);
+\draw[arr] (F) -- (N);
+\draw[arr] (X2) -- (O);
+\end{tikzpicture}
+
+\medskip
+\raggedright
+{\fontsize{8}{9.6}\selectfont \textbf{Dependencies among the formal proofs} of \emph{The number of information sets of a
+binary code modulo $8$}. Each box holds the Lean statements of the results named in it (54 statements in
+all); an arrow means that a proof uses a statement of the box it starts from (the transitive reduction of the uses read
+off the Lean proof terms). Dashed boxes are cited theorems, taken as named axioms; an asterisk marks a box with a
+statement whose proof uses one (7 statements). All 54 statements are certified by the
+Lean Comparator, run 20261204-docfix.\par}
+\end{minipage}
+\end{document}

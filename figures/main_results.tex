@@ -1,0 +1,73 @@
+\documentclass[11pt,border=18pt,varwidth=15.8cm]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bw}{\mathbf{w}}
+\definecolor{accent}{RGB}{31,78,121}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries\color{accent} The number of information sets of a binary code modulo 8}\par
+\smallskip
+J.-H. Baek and J.-L. Kim\par
+\medskip
+{\color{accent}\hrule height 0.8pt}
+\bigskip
+\textbf{Theorem 1.1.} Let $\cC$ be a binary linear $[n,k]$ code whose hull $H=\cC\cap\cC^\perp$ has dimension $h$, and
+let $N(\cC)$ be its number of information sets (the number of bases of its matroid $M$, that is, $T_M(1,1)$). Then
+\[
+\fcolorbox{accent}{accent!5}{$\displaystyle\;N(\cC)\equiv2^h(1+k-t)-2^{h-1}s+4\varepsilon\binom{\gamma+1}{2-h}\pmod8\;$}
+\]
+where
+\begin{center}
+\begin{tabular}{@{}>{$}l<{$}@{\qquad}l@{}}
+s=|B| & $B$ is the union of the supports of the words of $H$,\\
+t=|\supp(\br)\setminus B| & $\br\in\cC$ is a characteristic vector: $\br\cdot\bc=\bc\cdot\bc$ for all $\bc\in\cC$,\\
+\varepsilon & $\varepsilon=1$ if $H$ is doubly-even and $\varepsilon=0$ otherwise,\\
+\gamma=\tfrac12(k-h-\beta) & $\beta$ is the Brown invariant: $\sum_{\bc\in\cC}\im^{\wt(\bc)}=2^{(k+h)/2}e^{\pi\im\beta/4}$ if $\varepsilon=1$.
+\end{tabular}
+\end{center}
+{\small The term $2^{h-1}s$ is read as $0$ when $h=0$; the last term occurs only when $\varepsilon=1$ and vanishes when $h\ge3$.}
+
+\bigskip
+\textbf{By the dimension of the hull} (Corollaries~1.2 and 1.4)
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lll}
+\toprule
+hull & $N(\cC)\bmod4$ & $N(\cC)\bmod8$\\
+\midrule
+$h=0$ (LCD code; $\br=\bu$ is unique) & $1+k-\wt(\bu)$ & $1+k-\wt(\bu)+2\gamma(\gamma+1)$\\
+$H=\langle\bw\rangle$ with $\bw\ne\mathbf0$ & $\wt(\bw)$ & $2(1+k-t)-\wt(\bw)+4\varepsilon(\gamma+1)$\\
+$h=2$ & $0$ & $4(1+k+t+\varepsilon)-2s$\\
+$h=3$ & $0$ & $4s$\\
+$h\ge4$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\textbf{Consequences}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item Self-dual codes: $8\mid N(\cC)$ for every length $n\ge6$ (Corollary~6.1) and $16\mid N(\cC)$ for $n\ge10$
+(Corollary~6.2).
+\item Binary matroids: $T_M(1,1)\bmod8$ is determined by the rank, the number of elements, the bicycle dimension, two
+parts of the principal tripartition of Rosenstiehl and Read, and $T_M(\im,-\im)$ (Corollary~1.5). All of these can be
+computed in polynomial time, whereas counting the bases of a binary matroid is \#P-complete.
+\item Graphs: the number $\tau(\Gamma)$ of spanning trees of a connected graph $\Gamma$ is determined modulo $8$ by
+its bicycle space, a cut determined by $\Gamma$, and the sum of $\im^{|D|}$ over all cuts $D$ (Corollary~6.5).
+\end{itemize}
+
+\medskip
+{\small Theorem 1.1 and the corollaries above are formalised in Lean~4 and certified by the Lean Comparator (54
+statements in all); Corollaries~1.5 and 6.5 use one cited theorem each as an axiom. The statements on complexity are
+not formalised.}
+\end{document}
