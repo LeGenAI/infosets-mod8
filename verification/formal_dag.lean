@@ -5,7 +5,8 @@ Dependency edges of the formal proofs, read from the proof terms.
 
 For each certified statement `InfoSetsMod8.Formal.<name>`, walk the constants used by its proof, through
 every auxiliary declaration defined in a module of the project (`CodingTheoryLib.*`, `ComparatorChallenges.*`), and stop at
-another certified statement (a direct edge) or at an axiom of `Cited.lean`.
+another certified statement (a direct edge) or at an axiom of `InfoSetsMod8.Cited` (there are none since run
+`20261205-greene`: `Cited.lean` is removed, and no `CITED` lines are printed).
 Mathlib is not entered.
 Run from `lean/`: `lake env lean ../verification/formal_dag.lean`.
 Output lines: `EDGE <user> <used>` and `CITED <user> <axiom>`.

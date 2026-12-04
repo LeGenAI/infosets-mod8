@@ -1,8 +1,9 @@
-# Formal verification: the number of information sets of a binary code modulo 8
+# Formal verification: the number of bases of a binary matroid modulo 8 in terms of invariants of its code
 
-Lean 4 formalisation of the paper *The number of information sets of a binary code modulo 8* (J.-H. Baek and
-J.-L. Kim): Theorem 1.1 and equation (2), Corollaries 1.2, 1.4, 1.5 and 6.1–6.5, Lemmas 2.1–2.4, 3.1 and 4.1–4.3, the
-formula $N(C) = T_M(1,1)$, the dimension of the cut space, and Remarks 2.5, 3.2(1), 7.1, 7.3 and 7.4 (54 statements).
+Lean 4 formalisation of the paper *The number of bases of a binary matroid modulo 8 in terms of invariants of its code*
+(J.-H. Baek and J.-L. Kim): Theorem 1.1 and equation (2), Corollaries 1.2, 1.4, 1.5 and 6.1–6.5, Lemmas 2.1–2.4, 3.1
+and 4.1–4.3, the formula $N(C) = T_M(1,1)$, the dimension of the cut space, and Remarks 2.5, 3.2(1), 7.1, 7.3 and 7.4
+(54 statements).
 
 * Lean `leanprover/lean4:v4.29.0-rc6`, Mathlib `1ea3462986d06c85c98fb18c10082274043405e4` (pinned in `lakefile.lean` and `lake-manifest.json`).
 * `lake exe cache get && lake build` builds the default target, which contains no `sorry`.
@@ -13,11 +14,12 @@ formula $N(C) = T_M(1,1)$, the dimension of the cut space, and Remarks 2.5, 3.2(
 | path | content |
 |---|---|
 | `CodingTheoryLib/research/InfoSetsMod8/Defs.lean` | definitions: codes over $\mathbb F_2$, information sets, the hull and the invariants of Theorem 1.1, the weight enumerator at $(1,i)$, the Tutte polynomial, cut spaces and spanning trees |
-| `CodingTheoryLib/research/InfoSetsMod8/Cited.lean` | the two cited theorems, as named axioms |
+| `CodingTheoryLib/research/InfoSetsMod8/Greene.lean` | Greene's theorem at $(1,i)$: $W_C(1,i) = i^{n-k}(1-i)^k T_M(i,-i)$ |
+| `CodingTheoryLib/research/InfoSetsMod8/SpanningTrees.lean` | the spanning trees of a connected graph are the information sets of its cut space |
 | `CodingTheoryLib/research/InfoSetsMod8/*.lean` | the proofs, in namespace `InfoSetsMod8.Formal` |
 | `ComparatorChallenges/InfoSetsMod8Challenge.lean` | the statements, written from the paper, with `sorry` (input of the Comparator) |
 | `ComparatorChallenges/InfoSetsMod8Solution.lean` | the same statements, proved |
-| `ComparatorChallenges/InfoSetsMod8.json`, `InfoSetsMod8Cited.json` | the two Comparator suites: standard axioms only, and standard axioms with the two cited ones |
+| `ComparatorChallenges/InfoSetsMod8.json` | the Comparator suite: all 54 statements, standard axioms only |
 | `ComparatorChallenges/InfoSetsMod8Audit.lean` | `#print axioms` for every statement |
 
 ## Where the formal proofs take another route
@@ -30,8 +32,7 @@ formula $N(C) = T_M(1,1)$, the dimension of the cut space, and Remarks 2.5, 3.2(
 
 ## Comparator
 
-The statements were checked with the Comparator (`lake env comparator ComparatorChallenges/InfoSetsMod8.json` and
-`...Cited.json`), which replays the proofs in the Lean kernel and checks that the proved statements coincide with the
-challenge statements and use only the permitted axioms. Receipts: `../verification/CERTIFICATES.md` and
-`../verification/linux-comparator-20261204-docfix/`. `SHA256SUMS` lists the hashes of the source files of this package; they are
+The statements were checked with the Comparator (`lake env comparator ComparatorChallenges/InfoSetsMod8.json`), which
+replays the proofs in the Lean kernel and checks that the proved statements coincide with the challenge statements and
+use only the permitted axioms. Logs: `../verification/CERTIFICATES.md` and `../verification/linux-comparator-20261205-header/`. `SHA256SUMS` lists the hashes of the source files of this package; they are
 the hashes recorded before and after the certified run (`sources.sha256` there).

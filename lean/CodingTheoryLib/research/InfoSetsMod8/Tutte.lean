@@ -1,16 +1,16 @@
 import CodingTheoryLib.research.InfoSetsMod8.Tripartition
 import CodingTheoryLib.research.InfoSetsMod8.Main
 import CodingTheoryLib.research.InfoSetsMod8.Corollaries
-import CodingTheoryLib.research.InfoSetsMod8.Cited
+import CodingTheoryLib.research.InfoSetsMod8.Greene
 
 /-!
 # Corollary 1.5: Theorem 1.1 in terms of the Tutte polynomial
 
-Greene's theorem (the named axiom `Cited.greene`) gives `W_C(1,i) = i^{n-k} (1-i)^k T(i,-i)`; with `i = ω^2` and
-`1 - i = √2 ω^{-1}` this is `W_C(1,i) = √2^k ω^{2n-3k} T(i,-i)` (`tu_greene`). So `T(i,-i) = √2^h ω^θ` iff
-`β = θ + 2n - 3k` is a Brown invariant (`tu_tutte_iff_isBrown`), and Corollary 1.5 is Theorem 1.1 rewritten with
-`N(C) = T(1,1)`, `k = r(E)` and `t = |U(C)|` (Remark 2.5). The cases `b = 0` and `b = 1` follow from
-Corollary 1.4(iii) and 1.4(ii).
+Greene's theorem at `(1, i)` (`greene`, proved in `Greene.lean`) gives `W_C(1,i) = i^{n-k} (1-i)^k T(i,-i)`;
+with `i = ω^2` and `1 - i = √2 ω^{-1}` this is `W_C(1,i) = √2^k ω^{2n-3k} T(i,-i)` (`tu_greene`). So
+`T(i,-i) = √2^h ω^θ` iff `β = θ + 2n - 3k` is a Brown invariant (`tu_tutte_iff_isBrown`), and Corollary 1.5 is
+Theorem 1.1 rewritten with `N(C) = T(1,1)`, `k = r(E)` and `t = |U(C)|` (Remark 2.5). The cases `b = 0` and
+`b = 1` follow from Corollary 1.4(iii) and 1.4(ii).
 -/
 
 namespace InfoSetsMod8.Formal
@@ -36,7 +36,7 @@ theorem tu_factor (C : Code n) :
 theorem tu_greene (C : Code n) :
     W C = (Real.sqrt 2 : ℂ) ^ dim C * omega ^ (2 * (n : ℤ) - 3 * (dim C : ℤ))
       * tutte C Complex.I (-Complex.I) := by
-  rw [Cited.greene, tu_factor]
+  rw [greene, tu_factor]
 
 theorem tu_factor_ne_zero (C : Code n) :
     (Real.sqrt 2 : ℂ) ^ dim C * omega ^ (2 * (n : ℤ) - 3 * (dim C : ℤ)) ≠ 0 :=

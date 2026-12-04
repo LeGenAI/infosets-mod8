@@ -1,6 +1,6 @@
 import CodingTheoryLib.research.InfoSetsMod8.Corollaries
 import CodingTheoryLib.research.InfoSetsMod8.MacWilliams
-import CodingTheoryLib.research.InfoSetsMod8.Cited
+import CodingTheoryLib.research.InfoSetsMod8.SpanningTrees
 
 /-!
 # Self-orthogonal and self-dual codes, graphs (Section 6), and Remark 7.1
@@ -220,7 +220,7 @@ theorem cor_6_5_a {v m : ℕ} (ends : Fin m → Fin v × Fin v) (hv : 2 ≤ v) (
   · intro u hu β hW
     have hβ := s6_isBrown_of_W he hW
     have h := cor_1_2_a C hL u hu β hβ
-    rw [Cited.spanningTrees ends (by omega) hconn]
+    rw [numSpanningTrees_eq_N ends (by omega) hconn]
     have hg : gammaOf C β = ((v : ℤ) - 1 - β) / 2 := by
       unfold gammaOf; rw [hb]; congr 1; push_cast; omega
     rw [hg] at h
@@ -257,7 +257,7 @@ theorem cor_6_5_b {v m : ℕ} (ends : Fin m → Fin v × Fin v) (hv : 2 ≤ v) (
     exact ⟨β, s6_W_of_isBrown he hβ⟩
   · have hβ : DoublyEven (hull C) → IsBrown C β := fun hde => s6_isBrown_of_W he (hW (hde_iff.1 hde))
     have h := cor_1_2_b C D0 hD0 hH r hr β hβ
-    rw [Cited.spanningTrees ends (by omega) hconn]
+    rw [numSpanningTrees_eq_N ends (by omega) hconn]
     have hg : gammaOf C β = ((v : ℤ) - 2 - β) / 2 := by
       unfold gammaOf; rw [h1]; congr 1; push_cast; omega
     have heps : eps C = if 4 ∣ wt D0 then 1 else 0 := by
@@ -277,7 +277,7 @@ theorem cor_6_5_c {v m : ℕ} (ends : Fin m → Fin v × Fin v) (hv : 2 ≤ v) (
         - 2 * ((hullSupp (cutSpace ends)).card : ℤ) [ZMOD 8] := by
   have hk := cutSpace_dim ends hv hconn
   have h := cor_1_2_c (cutSpace ends) hb r hr
-  rw [Cited.spanningTrees ends (by omega) hconn]
+  rw [numSpanningTrees_eq_N ends (by omega) hconn]
   unfold tInv sInv at h
   unfold Int.ModEq at *
   omega

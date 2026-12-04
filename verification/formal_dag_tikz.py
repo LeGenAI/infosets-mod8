@@ -4,7 +4,8 @@
 Results proved together are drawn as one box. The arrows are the transitive reduction of the uses read off the Lean
 proof terms (formal_dag_edges.txt, written by formal_dag.lean), merged per box; the script stops if the drawn arrows
 differ from them, or if a statement of the challenge is in no box. An asterisk marks a box one of whose statements
-uses a cited theorem (a named axiom of Cited.lean), computed per statement.
+uses a cited theorem (a named axiom of Cited.lean), computed per statement; since run 20261205-greene there are
+no named axioms, so no dashed box and no asterisk is drawn.
 Usage: python3 formal_dag_tikz.py RUN-TAG  (then: pdflatex formal_dag.tex)
        python3 formal_dag_tikz.py --paper     (writes the figure into ../paper.tex between the markers
                                                "% BEGIN formal DAG" and "% END formal DAG", titles by \\ref)
@@ -43,29 +44,27 @@ BOXES = {
     "D": (0, 1, "S2", r"Remark 2.5", r"principal\\tripartition", "rem_2_5_0 rem_2_5_1 rem_2_5_2 rem_2_5_3"),
     "S": (1, 1, "S7", r"Remark 7.3", r"duality $\cC\mapsto\cC^\perp$", "rem_7_3"),
     "T": (2, 1, "M", r"Theorem 1.1\\Equation (2)", r"$N(\cC)$ modulo $8$", "thm_1_1 thm_1_1_sum thm_1_1_welldef"),
-    "Q": (0, 4, "S7", r"Remark 7.4", r"M\"obius formula;\\modulo $8$ and $16$", "rem_7_4"),
+    "Q": (0, 2, "S7", r"Remark 7.4", r"M\"obius formula;\\modulo $8$ and $16$", "rem_7_4"),
     "L": (1, 2, "S1", r"Section 2.4\\Corollary 1.5", r"the Tutte value\\$T_M(\mathrm{i},-\mathrm{i})$",
           "tutte_one_one cor_1_5_i cor_1_5_ii cor_1_5_b0 cor_1_5_b1"),
     "K": (2, 2, "S1", r"Corollaries 1.2,~1.4", r"small hulls;\\$N(\cC)$ modulo $4$",
           "cor_1_2_a cor_1_2_b cor_1_2_c cor_1_2_d cor_1_2_e cor_1_4_i cor_1_4_ii cor_1_4_iii"),
     "R": (3, 2, "S7", r"Remark 7.1", r"divisibility\\by $2$, $4$, $8$", "rem_7_1"),
-    "X1": (0, 2, "c", None, r"Greene's\\theorem [Gre76]", "Cited.greene"),
     "M": (2, 3, "S6", r"Corollaries 6.1,~6.2", r"self-orthogonal and\\self-dual codes",
           "cor_6_1 cor_6_1_selfdual cor_6_2 cor_6_2_particular"),
     "F": (0, 3, "S3", r"Lemma 3.1\\Remark 3.2(1)", r"$\det(GG^\top)$\\modulo $8$", "lem_3_1 rem_3_2_1"),
     "N": (1, 3, "S6", r"Corollaries 6.3,~6.4", r"Arf invariant;\\orthonormal $0/1$\\matrices", "cor_6_3 cor_6_4"),
     "O": (3, 3, "S6", r"Section 6.4\\Corollary 6.5", r"spanning trees\\$\tau(\Gamma)$ modulo $8$",
           "cutSpace_dim cor_6_5_a cor_6_5_b cor_6_5_c"),
-    "X2": (3, 4, "c", None, r"bases of a graphic\\matroid are the\\spanning trees [Oxl11]", "Cited.spanningTrees"),
 }
 ROUTES = [  # (used, user, path)
     ("A", "D", "(A) -- (D)"), ("A", "T", "(A.south east) -- ([xshift=-9mm]T.north)"),
     ("B", "T", "(B.south east) -- ([xshift=-4mm]T.north)"), ("C", "T", "(C) -- (T)"),
     ("G", "T", "(G.south west) -- ([xshift=6mm]T.north)"), ("H", "T", "(H) -- (T)"),
     ("D", "S", "(D) -- (S)"), ("T", "S", "(T) -- (S)"), ("D", "L", "(D.south east) -- ([xshift=-6mm]L.north)"),
-    ("T", "K", "(T) -- (K)"), ("K", "L", "(K) -- (L)"), ("X1", "L", "(X1) -- (L)"), ("K", "R", "(K) -- (R)"),
+    ("T", "K", "(T) -- (K)"), ("K", "L", "(K) -- (L)"), ("K", "R", "(K) -- (R)"),
     ("K", "M", "(K) -- (M)"), ("K", "N", "(K.south west) -- ([xshift=6mm]N.north)"),
-    ("K", "O", "(K.south east) -- ([xshift=-6mm]O.north)"), ("F", "N", "(F) -- (N)"), ("X2", "O", "(X2) -- (O)"),
+    ("K", "O", "(K.south east) -- ([xshift=-6mm]O.north)"), ("F", "N", "(F) -- (N)"),
 ]
 # titles and cited-box texts used in the paper (cross-references instead of numbers)
 PAPER_TITLES = {
@@ -79,8 +78,6 @@ PAPER_TITLES = {
     "F": r"Lemma~\ref{lem:leibniz}\\Remark~\ref{rem:det}(1)",
     "N": r"Corollaries~\ref{cor:arf},~\ref{cor:orthonormal}",
     "O": r"Section~\ref{sec:trees}\\Corollary~\ref{cor:trees}",
-    "X1": r"Greene's\\theorem \cite{Greene1976}",
-    "X2": r"bases of a graphic\\matroid are the\\spanning trees \cite{Oxley2011}",
 }
 GROUP = {s: g for g, v in BOXES.items() for s in v[5].split()}
 COLOURS = {"S1": "4A6FA5", "S2": "5C6F8A", "S3": "8A5C7A", "S4": "B5651D", "M": "2E7D5B", "S6": "6A4C93",
@@ -154,6 +151,14 @@ def main():
     red, cited_users, ncited, nstat, nedges = computed()
     drawn = {(a, b) for a, b, _ in ROUTES}
     assert drawn == red, f"drawn arrows differ from the proof terms: missing {red - drawn}, extra {drawn - red}"
+    if ncited:
+        axioms_sentence = (r"""Dashed boxes are cited theorems, taken as named axioms; an asterisk marks a box with a
+statement whose proof uses one (""" + str(ncited) + r""" statements). All """ + str(nstat) + r""" statements are certified by the
+Lean Comparator, run """ + RUN + ".")
+    else:
+        axioms_sentence = (r"""All """ + str(nstat) + r""" statements are proved from the standard axioms of Lean
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) only and certified by the Lean Comparator, run
+""" + RUN + ".")
     doc = (r"""\documentclass[border=6pt]{standalone}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
@@ -169,9 +174,7 @@ def main():
 {\fontsize{8}{9.6}\selectfont \textbf{Dependencies among the formal proofs} of \emph{The number of information sets of a
 binary code modulo $8$}. Each box holds the Lean statements of the results named in it (""" + str(nstat) + r""" statements in
 all); an arrow means that a proof uses a statement of the box it starts from (the transitive reduction of the uses read
-off the Lean proof terms). Dashed boxes are cited theorems, taken as named axioms; an asterisk marks a box with a
-statement whose proof uses one (""" + str(ncited) + r""" statements). All """ + str(nstat) + r""" statements are certified by the
-Lean Comparator, run """ + RUN + r""".\par}
+off the Lean proof terms). """ + axioms_sentence + r"""\par}
 \end{minipage}
 \end{document}
 """)

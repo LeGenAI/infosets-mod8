@@ -1,26 +1,39 @@
-import CodingTheoryLib.research.InfoSetsMod8.Cited
+import CodingTheoryLib.research.InfoSetsMod8.Defs
 
 /-!
 # The number of information sets of a binary code modulo 8: Comparator challenge
 
 Every numbered theorem, lemma and corollary of `papers/infosets_mod8/paper.tex` that makes a mathematical
 statement, and the mathematical claims of Remarks 2.5, 3.2(1), 7.1, 7.3 and 7.4, stated with the definitions of
-`Defs.lean`. This file imports only definitions and the named axioms of `Cited.lean` (no proofs); no statement
-mentions the axioms. The node names follow `papers/infosets_mod8/verification/dag.json`.
+`Defs.lean`. This file imports only the definitions (no proofs). The node names follow
+`papers/infosets_mod8/verification/dag.json`.
 
 Notation as in the paper: `k = dim C`, `h = dim (hull C)`, `s = sInv C = |B(C)|`, `t = tInv C r` for a
 characteristic vector `r`, `ε = eps C`. A Brown invariant is an integer `β` with `W_C(1,i) = 2^{(k+h)/2} e^{πiβ/4}`
 (`IsBrown C β`), and `γ = gammaOf C β = (k - h - β)/2`. The matroid `M(C)` of Corollary 1.5 is given by the code
 `C`: its rank is `rk C univ`, its bicycle space is `hull C` (Section 2.4), `B = hullSupp C` and `U = tripU C`.
 
-Not formalised: Example 1.3, Table 1 and Example 7.5 (computations; the programs in `papers/infosets_mod8/checks`
-are the record), Proposition 6.7 (complexity), Remarks 3.2(2), 6.6, 6.8 and 7.2, the sentence on Berman's theorem
-in Corollary 6.5 (a cited result for graphs), and the closing questions. Within the remarks that are formalised, the
-following sentences are not: the totally unimodular case in Remark 3.2(1); the regular-matroid sentence of
-Remark 7.1; the explicit difference formula in Remark 7.3 (only its conclusion, the duality invariance of the
-right-hand side, is stated); Jurrius's equivalence and the sentence on the term `d = 2` in Remark 7.4; the square
-case of Corollary 6.4; and the identification of `β` with Brown's invariant of the `Z/4`-valued form in Section 1
+Not formalised: Example 1.3, Table 1 and Example 7.5, and the numerical examples in the text (the Hamming `[7,4]`
+and extended Golay codes in Section 1, the codes after Corollaries 6.1, 6.2 and 6.3); these are computations, and the
+programs in `papers/infosets_mod8/checks` are the record. Also not formalised: Proposition 6.7 (complexity),
+Remarks 3.2(2), 6.6, 6.8 and 7.2, the discussion of the conjectures of Las Vergnas in Section 1, the paragraphs on
+the congruences of van der Blij (after Lemma 2.4; its LCD case is in `lem_2_3_c`) and of Ledermann (after the proof
+of Corollary 1.4), the sentence on Berman's theorem in Corollary 6.5 (a cited result for graphs), and the closing
+questions. Within the remarks that are formalised, the following sentences are not: the totally unimodular case in
+Remark 3.2(1); the sentences of Remark 7.1 on regular matroids, on graphs with `b = 3` and on the Hamming `[7,4]`
+code; the explicit difference formula in Remark 7.3 (only its conclusion, the duality invariance of the right-hand
+side, is stated); Jurrius's equivalence and the sentence on the term `d = 2` in Remark 7.4; the square case of
+Corollary 6.4; and the identification of `β` with Brown's invariant of the `Z/4`-valued form in Section 1
 (`IsBrown` is the defining property used throughout the paper).
+
+Not stated separately, because they follow at once from statements of this file: the facts (3) and the product
+formula for orthogonal sums in Section 2; the congruences for `γ` and `β = 4 Arf(Q)` in Lemma 2.3 (from the values
+of `W_C(1,i)` stated there); in Remark 2.5, the description of the third class (from `rem_2_5_0`), the example
+`⟨e_1⟩` (from `rem_2_5_3`) and the LCD case (from `rem_2_5_1` and `lem_2_2_c`); and the sentence after
+Corollary 6.3 that `N(C)` modulo `8` determines `Arf(C)`. Greene's theorem (equation (4)) and the identity
+`τ(Γ) = N(C(Γ))` of Section 6.4 are proved in `Greene.lean` and `SpanningTrees.lean` and used in the proofs of
+Corollaries 1.5 and 6.5 respectively, but they are not statements of this file. The cycle space of a graph (the
+edge sets of even subgraphs, Corollary 6.5(a)) is `dual (cutSpace ends)`, as in Section 6.4.
 -/
 
 namespace InfoSetsMod8

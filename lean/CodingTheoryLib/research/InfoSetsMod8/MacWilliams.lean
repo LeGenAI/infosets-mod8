@@ -5,7 +5,7 @@ import CodingTheoryLib.research.InfoSetsMod8.CharVec
 
 * `macWilliams_I`: `W_{C^⊥}(1, i) · 2^k = (1 + i)^n · conj (W_C(1, i))` (used for Remark 7.3).
 * `cutSpace_dim`: the cut space of a connected graph on `v ≥ 2` vertices has dimension `v - 1`
-  (Section 6.4).
+  (Section 6.4); `cutSpace_dim_of_pos` is the same for `v ≥ 1`.
 
 The character sum `∑_{c ∈ C} (-1)^{c·y} = 2^k [y ∈ C^⊥]` is `mw_char_sum`.
 -/
@@ -190,21 +190,25 @@ theorem mw_ker_cutMap {v m : ℕ} (ends : Fin m → Fin v × Fin v) (hv : 0 < v)
     rw [mw_cutMap_apply]
     simp [zmod2_add_self]
 
-/-- Section 6.4: the cut space of a connected graph has dimension `|V| - 1`. -/
-theorem cutSpace_dim {v m : ℕ} (ends : Fin m → Fin v × Fin v) (hv : 2 ≤ v) (hconn : Connects ends univ) :
-    dim (cutSpace ends) + 1 = v := by
-  have hv0 : 0 < v := by omega
+/-- The cut space of a connected graph on `v ≥ 1` vertices has dimension `|V| - 1`. -/
+theorem cutSpace_dim_of_pos {v m : ℕ} (ends : Fin m → Fin v × Fin v) (hv : 0 < v)
+    (hconn : Connects ends univ) : dim (cutSpace ends) + 1 = v := by
   have hne : (fun _ => (1 : ZMod 2) : Fin v → ZMod 2) ≠ 0 := by
     intro h
-    have h1 := congr_fun h ⟨0, hv0⟩
+    have h1 := congr_fun h ⟨0, hv⟩
     have h10 : (1 : ZMod 2) ≠ 0 := by decide
     exact h10 h1
   have hk : Module.finrank (ZMod 2) (LinearMap.ker (mw_cutMap ends)) = 1 := by
-    rw [mw_ker_cutMap ends hv0 hconn]
+    rw [mw_ker_cutMap ends hv hconn]
     exact finrank_span_singleton hne
   have h := LinearMap.finrank_range_add_finrank_ker (mw_cutMap ends)
   rw [hk, Module.finrank_fin_fun] at h
   rw [dim, mw_cutSpace_eq_range]
   exact h
+
+/-- Section 6.4: the cut space of a connected graph has dimension `|V| - 1`. -/
+theorem cutSpace_dim {v m : ℕ} (ends : Fin m → Fin v × Fin v) (hv : 2 ≤ v) (hconn : Connects ends univ) :
+    dim (cutSpace ends) + 1 = v :=
+  cutSpace_dim_of_pos ends (by omega) hconn
 
 end InfoSetsMod8.Formal

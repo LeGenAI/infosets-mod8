@@ -1,7 +1,10 @@
-"""Numerical check of the two cited axioms with the exact definitions of Defs.lean.
-Cited.greene: W_C(1,i) = i^(n-k) (1-i)^k T(i,-i), T(x,y) = sum_A (x-1)^(k - rk A) (y-1)^(|A| - rk A),
+"""Numerical check, with the exact definitions of Defs.lean, of the two identities that entered the formalisation as
+named axioms of Cited.lean: the spanning-tree identity (up to run 20261204-docfix) and Greene's theorem at (1,i)
+(up to run 20261205-spanningtrees). Both are now proved in Lean (SpanningTrees.lean, numSpanningTrees_eq_N;
+Greene.lean, greene) and Cited.lean is removed; the script is kept as a record.
+Greene (formerly Cited.greene): W_C(1,i) = i^(n-k) (1-i)^k T(i,-i), T(x,y) = sum_A (x-1)^(k - rk A) (y-1)^(|A| - rk A),
   rk A = dim C - dim {c in C : c vanishes on A}.
-Cited.spanningTrees: for a connected graph, #spanning trees (|T| = |V|-1 and T connects all vertices)
+spanning trees (formerly Cited.spanningTrees): for a connected graph, #spanning trees (|T| = |V|-1 and T connects all vertices)
   = N(cut space), the cut space spanned by the incidence rows over F_2 (a loop counts twice)."""
 import itertools, random
 rng = random.Random(1)
