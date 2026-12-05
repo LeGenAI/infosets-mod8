@@ -23,7 +23,9 @@ the results, the logs of the Comparator runs that check it, and the programs of 
 
 ## Examples
 
-Table 1 of the paper: $N$ counted by enumeration, and $N$ modulo $8$ from the count and from Theorem 1.1. Program:
+Table 1 of the paper: $N$ counted by enumeration, the integer $F$ on the right-hand side of Theorem 1.1 (with
+$\gamma \in \{0,1,2,3\}$), and $N - F$, which is divisible by $8$ in every row. Theorem 1.1 determines $N$ only
+modulo $8$: $F$ is not an approximation to $N$, and the two are equal only for the cut space of $C_6$. Program:
 `checks/examples.py`.
 
 ![Table 1: examples of Theorem 1.1](figures/table1.png)

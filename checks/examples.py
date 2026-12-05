@@ -92,6 +92,11 @@ def predicted(rows, n):
         assert abs(inv["gamma"]) < 1e-9
     res = (2 ** h * (1 + k) - sum(wt(r) for r in inv["R"]) + corr) % 8
     inv["eps"] = eps
+    # the right-hand side as an integer (Table 1, column F), with gamma in {0, 1, 2, 3}
+    F = 2 ** h * (1 + k) - sum(wt(r) for r in inv["R"])
+    if eps and h <= 2:
+        F += 4 * math.comb(((k - h - inv["beta"]) // 2) % 4 + 1, 2 - h)
+    inv["F"] = F
     return 8, res, inv
 
 
@@ -246,7 +251,7 @@ def main():
     ex.append(("Golay[24,12]", ([r | ((wt(r) & 1) << 23) for r in g23], 24)))
     ex.append(("even weight [12,11]", ([P(0, j) for j in range(1, 12)], 12)))
 
-    print(f"{'example':28s} {'n':>3s} {'k':>3s} {'h':>2s}  data                    pred      N   N mod 8")
+    print(f"{'example':28s} {'n':>3s} {'k':>3s} {'h':>2s}  data                    pred         N   N mod 8        F      N-F")
     for name, (rows, n) in ex:
         k = len(rows)
         if rank(rows) != k:
@@ -269,7 +274,9 @@ def main():
             N = int(subprocess.run(["./ninfo", str(n)] + [format(x, "x") for x in rows],
                                    capture_output=True, text=True).stdout)
         flag = "ok" if N % mod == res else "MISMATCH"
-        print(f"{name:28s} {n:3d} {k:3d} {inv['h']:2d}  {data:34s} {res} mod {mod}  {N:6d}  {N % 8}  {flag}")
+        F = inv["F"]
+        assert F % 8 == res and (N - F) % 8 == 0
+        print(f"{name:28s} {n:3d} {k:3d} {inv['h']:2d}  {data:34s} {res} mod {mod}  {N:7d}  {N % 8}  {flag:8s} {F:5d} {N - F:8d}")
 
 
 def qr17_generator(QR):
