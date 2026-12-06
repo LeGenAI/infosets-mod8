@@ -47,21 +47,21 @@ BOXES = {
     "B": (1, 0, "S2", r"Lemma 2.2", r"characteristic\\vectors $R(\cC)$", "lem_2_2_a lem_2_2_b lem_2_2_c lem_2_2_d"),
     "C": (2, 0, "S2", r"Lemmas 2.3, 2.4", r"$W_\cC(1,\mathrm{i})$ and the\\Brown invariant $\beta$",
           "lem_2_3_a lem_2_3_b lem_2_3_c lem_2_4 lem_2_4_beta"),
-    "G": (3, 0, "S4", r"Lemma 4.1", r"one step for a\\nonzero hull",
+    "G": (3, 0, "S3", r"Lemma 3.1", r"one step for a\\nonzero hull",
           "lem_4_1_pre lem_4_1_count lem_4_1_a lem_4_1_b lem_4_1_c"),
-    "H": (3, 1, "S4", r"Lemmas 4.2, 4.3", r"one step for\\an LCD code", "lem_4_2 lem_4_3"),
+    "H": (3, 1, "S3", r"Lemmas 3.2, 3.3", r"one step for\\an LCD code", "lem_4_2 lem_4_3"),
     "D": (0, 1, "S2", r"Remark 2.5", r"principal\\tripartition", "rem_2_5_0 rem_2_5_1 rem_2_5_2 rem_2_5_3"),
     "S": (1, 1, "S7", r"Remark 7.3", r"duality $\cC\mapsto\cC^\perp$", "rem_7_3"),
     "T": (2, 1, "M", r"Theorem 1.1\\Equation (2)", r"$N(\cC)$ modulo $8$", "thm_1_1 thm_1_1_sum thm_1_1_welldef"),
     "Q": (0, 2, "S7", r"Remark 7.4", r"M\"obius formula;\\modulo $8$ and $16$", "rem_7_4"),
-    "L": (1, 2, "S1", r"Section 2.4\\Corollary 1.5", r"the Tutte value\\$T_M(\mathrm{i},-\mathrm{i})$",
+    "L": (1, 2, "S5", r"Section 2.4\\Corollary 5.6", r"the Tutte value\\$T_M(\mathrm{i},-\mathrm{i})$",
           "tutte_one_one cor_1_5_i cor_1_5_ii cor_1_5_b0 cor_1_5_b1"),
-    "K": (2, 2, "S1", r"Corollaries 1.2,~1.4", r"small hulls;\\$N(\cC)$ modulo $4$",
+    "K": (2, 2, "S5", r"Corollaries 5.1,~5.3", r"small hulls;\\$N(\cC)$ modulo $4$",
           "cor_1_2_a cor_1_2_b cor_1_2_c cor_1_2_d cor_1_2_e cor_1_4_i cor_1_4_ii cor_1_4_iii"),
     "R": (3, 2, "S7", r"Remark 7.1", r"divisibility\\by $2$, $4$, $8$", "rem_7_1"),
     "M": (2, 3, "S6", r"Corollaries 6.1,~6.2", r"self-orthogonal and\\self-dual codes",
           "cor_6_1 cor_6_1_selfdual cor_6_2 cor_6_2_particular"),
-    "F": (0, 3, "S3", r"Lemma 3.1\\Remark 3.2(1)", r"$\det(GG^\top)$\\modulo $8$", "lem_3_1 rem_3_2_1"),
+    "F": (0, 3, "S5", r"Lemma 5.4\\Remark 5.5(1)", r"$\det(GG^\top)$\\modulo $8$", "lem_3_1 rem_3_2_1"),
     "N": (1, 3, "S6", r"Corollaries 6.3,~6.4", r"Arf invariant;\\orthonormal $0/1$\\matrices", "cor_6_3 cor_6_4"),
     "O": (3, 3, "S6", r"Section 6.4\\Corollary 6.5", r"spanning trees\\$\tau(\Gamma)$ modulo $8$",
           "cutSpace_dim cor_6_5_a cor_6_5_b cor_6_5_c"),
@@ -76,7 +76,7 @@ ROUTES = [  # (used, user, path)
     ("K", "O", "(K.south east) -- ([xshift=-6mm]O.north)"), ("F", "N", "(F) -- (N)"),
 ]
 # README figure only: cited results proved as auxiliary theorems (column, row, title, description, Lean theorem);
-# Remark 7.4, which has no arrows, moves to make room for Greene's theorem next to Corollary 1.5
+# Remark 7.4, which has no arrows, moves to make room for Greene's theorem next to Corollary 5.6
 AUX_BOXES = {
     "X": (0, 2, r"Greene's theorem", r"$W_\cC(1,\mathrm{i})$ and $T_M(\mathrm{i},-\mathrm{i})$\\\texttt{Greene.lean}",
           "greene"),
@@ -99,7 +99,7 @@ PAPER_TITLES = {
     "O": r"Section~\ref{sec:trees}\\Corollary~\ref{cor:trees}",
 }
 GROUP = {s: g for g, v in BOXES.items() for s in v[5].split()}
-COLOURS = {"S1": "4A6FA5", "S2": "5C6F8A", "S3": "8A5C7A", "S4": "B5651D", "M": "2E7D5B", "S6": "6A4C93",
+COLOURS = {"S2": "5C6F8A", "S3": "B5651D", "S5": "4A6FA5", "M": "2E7D5B", "S6": "6A4C93",
            "S7": "7A7A3A"}
 
 

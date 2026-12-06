@@ -14,7 +14,7 @@ the results, the logs of the Comparator runs that check it, and the programs of 
 |---|---|---|
 | `lean/` | Lean 4 formalisation (54 statements), Comparator challenge, solution and suites | Appendix A |
 | `verification/` | logs of the Comparator runs, dependency DAG of the formal proofs | Appendix A, Figure A.1 |
-| `checks/` | programs of the computer checks and of the examples | Remark 6.8, Table 1, Examples 1.3 and 7.5, Section 7 |
+| `checks/` | programs of the computer checks and of the examples | Remark 6.8, Table 1, Examples 5.2 and 7.5, Section 7 |
 | `figures/` | the figures below (`main_results.tex` is the source of the first) | Theorem 1.1, Table 1, Figure A.1 |
 
 ## Main results
@@ -36,12 +36,12 @@ Figure A.1 of the paper, with two more boxes. An arrow points from a box to a bo
 Lean statements, as read off the proof terms (`verification/formal_dag.lean`). Arrows implied by other arrows are
 omitted, and the thick frame marks Theorem 1.1.
 
-The colour of a box gives the section of the paper in which its results are stated: green for Theorem 1.1, blue for
-the corollaries of Section 1, grey-blue for Section 2, mauve for Section 3, orange for Section 4, purple for Section 6
-and olive for Section 7. A box that names both a section and a corollary has the colour of the corollary.
+The colour of a box gives the section of the paper in which its results are stated: green for Theorem 1.1, grey-blue
+for Section 2, orange for Section 3, blue for Section 5, purple for Section 6 and olive for Section 7. A box that names
+both a section and a corollary has the colour of the corollary.
 
 The two grey boxes are cited results that the formalisation proves as auxiliary theorems. They are not among the 54
-statements. The first is Greene's theorem, which Corollary 1.5 uses
+statements. The first is Greene's theorem, which Corollary 5.6 uses
 (`lean/CodingTheoryLib/research/InfoSetsMod8/Greene.lean`). The second is the identity
 $\tau(\Gamma) = N(\mathcal C(\Gamma))$, that is, the bases of the cycle matroid of a connected graph are its spanning
 trees, which Corollary 6.5 uses (`lean/CodingTheoryLib/research/InfoSetsMod8/SpanningTrees.lean`).
@@ -59,20 +59,33 @@ lake env lean ComparatorChallenges/InfoSetsMod8Audit.lean   # axioms of every st
 ```
 
 The statements are in `lean/ComparatorChallenges/InfoSetsMod8Challenge.lean`, written to follow the paper, with the
-definitions of `lean/CodingTheoryLib/research/InfoSetsMod8/Defs.lean` (codes are subspaces of $\mathbb F_2^n$). They are
-named after the paper's numbering: `thm_1_1` is Theorem 1.1, `cor_1_2_a` is Corollary 1.2(a), `rem_3_2_1` is Remark
-3.2(1), and so on. All 54 were checked by the Lean Comparator in run `20261205-header`: the proofs are replayed in the Lean
-kernel, the proved statements coincide with the challenge, and all 54 use only the standard axioms `propext`,
-`Classical.choice` and `Quot.sound`.
+definitions of `lean/CodingTheoryLib/research/InfoSetsMod8/Defs.lean` (codes are subspaces of $\mathbb F_2^n$). Their
+names and docstrings follow an earlier numbering of the paper: `thm_1_1` is Theorem 1.1, `lem_2_2_a` is Lemma 2.2(a),
+`cor_6_5_a` is Corollary 6.5(a), and so on. Some results have since moved to other sections, with unchanged statements;
+for these the names and the paper numbers differ as follows.
+
+| Lean names | paper |
+|---|---|
+| `cor_1_2_a`, ..., `cor_1_2_e` | Corollary 5.1(a)–(e) |
+| `cor_1_4_i`, `cor_1_4_ii`, `cor_1_4_iii` | Corollary 5.3(i)–(iii) |
+| `cor_1_5_i`, `cor_1_5_ii`, `cor_1_5_b0`, `cor_1_5_b1` | Corollary 5.6 |
+| `lem_3_1` | Lemma 5.4 |
+| `rem_3_2_1` | Remark 5.5(1), equation (9) |
+| `lem_4_1_pre`, `lem_4_1_count`, `lem_4_1_a`, `lem_4_1_b`, `lem_4_1_c` | Lemma 3.1 |
+| `lem_4_2`, `lem_4_3` | Lemmas 3.2 and 3.3 |
+
+The paper numbers in `verification/CERTIFICATES.md` are those of the same earlier numbering. All 54 statements were
+checked by the Lean Comparator in run `20261205-header`: the proofs are replayed in the Lean kernel, the proved statements
+coincide with the challenge, and all 54 use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 Two cited results that are not in Mathlib are proved along the way and are not among the 54 statements: Greene's
-theorem at $(1,i)$, $W_C(1,i) = i^{n-k}(1-i)^k T_M(i,-i)$, used for Corollary 1.5 (`Greene.lean`), and the fact that
+theorem at $(1,i)$, $W_C(1,i) = i^{n-k}(1-i)^k T_M(i,-i)$, used for Corollary 5.6 (`Greene.lean`), and the fact that
 the bases of the cycle matroid of a connected graph are its spanning trees, used for Corollary 6.5
 (`SpanningTrees.lean`). Before runs `20261205-greene` and `20261205-spanningtrees` they entered as named axioms; see
 `verification/CERTIFICATES.md`.
 
-Not formalised: Example 1.3, Table 1, Example 7.5 and the numerical examples in the text (computations; the programs
-in `checks/` are the record), Proposition 6.7 (complexity), Remarks 3.2(2), 6.6, 6.8 and 7.2, the discussion of the
+Not formalised: Example 5.2, Table 1, Example 7.5 and the numerical examples in the text (computations; the programs
+in `checks/` are the record), Proposition 6.7 (complexity), Remarks 5.5(2), 6.6, 6.8 and 7.2, the discussion of the
 conjectures of Las Vergnas in Section 1, the paragraphs on the congruences of van der Blij and Ledermann, the sentence
 on Berman's theorem in Corollary 6.5, the closing questions of Section 7, and a few sentences inside the formalised
 remarks. See `lean/README.md` and `verification/CERTIFICATES.md`.

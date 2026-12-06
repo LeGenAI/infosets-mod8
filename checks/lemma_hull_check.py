@@ -1,4 +1,4 @@
-"""Brute-force check of the lemma on a coordinate in the support of the hull (paper, Section 4).
+"""Brute-force check of the lemma on a coordinate in the support of the hull (paper, Section 3).
 For random binary codes with hull H of dimension h >= 1 and every j in B(C) (union of supports of H):
   C/j has dimension k-1, hull {x\\j : x in H, x_j = 0}, characteristic vectors {r\\j : r in R, r_j = 0};
   C\\j has dimension k,   hull {x\\j : x in H, x_j = 0}, characteristic vectors {r\\j : r in R, r_j = 1};

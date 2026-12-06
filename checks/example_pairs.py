@@ -1,4 +1,4 @@
-"""Example 1.3: the two binary [10,4] codes (hull of dimension 1) and the two binary LCD [9,5] codes.
+"""Example 5.2: the two binary [10,4] codes (hull of dimension 1) and the two binary LCD [9,5] codes.
 Each pair has the same weight enumerator but different N mod 8; Theorem 1.1 gives the right residue for all four.
 Run: python3 -I example_pairs.py
 """

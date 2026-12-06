@@ -1,9 +1,10 @@
 # Formal verification: the number of bases of a binary matroid modulo 8 in terms of invariants of its code
 
 Lean 4 formalisation of the paper *The number of bases of a binary matroid modulo 8 in terms of invariants of its code*
-(J.-H. Baek and J.-L. Kim): Theorem 1.1 and equation (2), Corollaries 1.2, 1.4, 1.5 and 6.1–6.5, Lemmas 2.1–2.4, 3.1
-and 4.1–4.3, the formula $N(C) = T_M(1,1)$, the dimension of the cut space, and Remarks 2.5, 3.2(1), 7.1, 7.3 and 7.4
-(54 statements).
+(J.-H. Baek and J.-L. Kim): Theorem 1.1 and equation (2), Corollaries 5.1, 5.3, 5.6 and 6.1–6.5, Lemmas 2.1–2.4, 3.1–3.3
+and 5.4, the formula $N(C) = T_M(1,1)$, the dimension of the cut space, and Remarks 2.5, 5.5(1), 7.1, 7.3 and 7.4
+(54 statements). The names of the statements follow an earlier numbering of the paper; `../README.md` lists the names
+that differ from the current numbers.
 
 * Lean `leanprover/lean4:v4.29.0-rc6`, Mathlib `1ea3462986d06c85c98fb18c10082274043405e4` (pinned in `lakefile.lean` and `lake-manifest.json`).
 * `lake exe cache get && lake build` builds the default target, which contains no `sorry`.
@@ -26,8 +27,8 @@ and 4.1–4.3, the formula $N(C) = T_M(1,1)$, the dimension of the cut space, an
 
 * Remark 7.3, last clause (the right-hand side of (1) is unchanged under $C \mapsto C^\perp$): derived from Theorem 1.1
   for $C$ and $C^\perp$ and $N(C^\perp) = N(C)$, not by the direct computation of the remark.
-* Corollary 6.4: derived from Corollary 1.2(a) through the orthonormal rows of $G$ directly, not through Lemma 2.3(a).
-* Remark 3.2(1): the congruence (6) is proved for every integer matrix whose rows are linearly independent modulo 2,
+* Corollary 6.4: derived from Corollary 5.1(a) through the orthonormal rows of $G$ directly, not through Lemma 2.3(a).
+* Remark 5.5(1): the congruence (9) is proved for every integer matrix whose rows are linearly independent modulo 2,
   without using that the entries are $0$ and $1$.
 
 ## Comparator
