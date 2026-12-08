@@ -6,6 +6,7 @@ the listed axioms.
 
 | run | suite | statements | result |
 |---|---|---|---|
+| **20261206-v8** | standard (`propext`, `Quot.sound`, `Classical.choice`) | all 54 statements (replay of `20261205-header`) | **PASS** |
 | **20261205-header** | standard (`propext`, `Quot.sound`, `Classical.choice`) | all 54 statements | **PASS** |
 | **20261205-greene** | standard (`propext`, `Quot.sound`, `Classical.choice`) | all 54 statements | **PASS** |
 | **20261205-spanningtrees** | standard (`propext`, `Quot.sound`, `Classical.choice`) | all 50 statements that use no cited theorem (now including cor_6_5_a, cor_6_5_b, cor_6_5_c) | **PASS** |
@@ -26,6 +27,11 @@ the generated `InfoSetsMod8Solution.lean` and `InfoSetsMod8Audit.lean`, the suit
 that run only in the hash of the challenge. They had the same hashes on the Linux host before and after the run and
 in the local tree afterwards. `#print axioms`: all 54 statements depend on `[propext, Classical.choice, Quot.sound]`
 only.
+
+Run `20261206-v8` (2026-12-06, 04:42 UTC) replays `20261205-header` after the renumbering of the paper, which
+changed no statement: the 24 files of the closure have the same hashes as in `20261205-header` (the two
+`sources.sha256` are identical), they were unchanged on the Linux host and in the local tree afterwards, and the
+Comparator result and the `#print axioms` output are the same.
 
 Run `20261205-greene` (2026-12-04, 16:22 UTC; 2026-12-05 in Korea). The last named
 axiom, `Cited.greene` (Greene's theorem at `(1, i)`, equation (4) of the paper), is proved as `Formal.greene` in the

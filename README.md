@@ -77,6 +77,8 @@ for these the names and the paper numbers differ as follows.
 The paper numbers in `verification/CERTIFICATES.md` are those of the same earlier numbering. All 54 statements were
 checked by the Lean Comparator in run `20261205-header`: the proofs are replayed in the Lean kernel, the proved statements
 coincide with the challenge, and all 54 use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+The verification report, with the runs, the axioms and links to the lines of the logs, is
+[`verification/README.md`](verification/README.md).
 
 Two cited results that are not in Mathlib are proved along the way and are not among the 54 statements: Greene's
 theorem at $(1,i)$, $W_C(1,i) = i^{n-k}(1-i)^k T_M(i,-i)$, used for Corollary 5.6 (`Greene.lean`), and the fact that
