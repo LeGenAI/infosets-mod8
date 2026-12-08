@@ -6,7 +6,7 @@ and 5.4, the formula $N(C) = T_M(1,1)$, the dimension of the cut space, and Rema
 (54 statements). The names of the statements follow an earlier numbering of the paper; `../README.md` lists the names
 that differ from the current numbers.
 
-* Lean `leanprover/lean4:v4.29.0-rc6`, Mathlib `1ea3462986d06c85c98fb18c10082274043405e4` (pinned in `lakefile.lean` and `lake-manifest.json`).
+* Lean `leanprover/lean4:v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (Mathlib v4.36.0; pinned in `lakefile.lean` and `lake-manifest.json`). This is the branch `lean-v4.36`; the certified sources are on `main`, with Lean `v4.29.0-rc6` (see [below](#branch-lean-v436)).
 * `lake exe cache get && lake build` builds the default target, which contains no `sorry`.
 * `lake env lean ComparatorChallenges/InfoSetsMod8Audit.lean` prints the axioms of every statement.
 
@@ -35,5 +35,19 @@ that differ from the current numbers.
 
 The statements were checked with the Comparator (`lake env comparator ComparatorChallenges/InfoSetsMod8.json`), which
 replays the proofs in the Lean kernel and checks that the proved statements coincide with the challenge statements and
-use only the permitted axioms. Logs: `../verification/CERTIFICATES.md` and `../verification/linux-comparator-20261205-header/`. `SHA256SUMS` lists the hashes of the source files of this package; they are
-the hashes recorded before and after the certified run (`sources.sha256` there).
+use only the permitted axioms. Logs: `../verification/CERTIFICATES.md` and `../verification/linux-comparator-20261205-header/`. `SHA256SUMS` lists the hashes of the source files of this package. On `main` they are the hashes recorded before and
+after the certified run (`sources.sha256` there). On this branch they are the hashes of the branch's files: they agree
+with the certified run except for `Basic.lean` and `Brown.lean` (see below).
+
+## Branch `lean-v4.36`
+
+This branch builds the same 54 statements with Lean `v4.36.0` and Mathlib v4.36.0. Only two proof files differ from
+`main`, and only inside proofs:
+
+* `Basic.lean`, `dual_eq_orthogonal`: `LinearMap.BilinForm.IsOrtho` is removed from a `simp only` list.
+* `Brown.lean`, `sum_code_add`: two `simp only` steps before a `rw` are removed.
+
+The statements (`ComparatorChallenges/InfoSetsMod8Challenge.lean`) and the definitions (`Defs.lean`) are byte-identical
+to `main`. On this branch `lake build` of the default target reports no `sorry`, and the audit prints
+`propext`, `Classical.choice` and `Quot.sound` for all 54 statements. The Comparator runs above were made on `main`
+with Lean `v4.29.0-rc6` and were not repeated for this branch.

@@ -17,8 +17,10 @@ result ([line 183](linux-comparator-20261206-v8/linux-run.log#L183) of [`linux-c
 | `20261206-v8` | [`InfoSetsMod8.json`](../lean/ComparatorChallenges/InfoSetsMod8.json) | 54 | `propext`, `Classical.choice`, `Quot.sound` | PASS ([line 183](linux-comparator-20261206-v8/linux-run.log#L183)) |
 
 The 24 source files of both runs have the SHA-256 hashes in `sources.sha256` of each run folder, which are the hashes
-in [`lean/SHA256SUMS`](../lean/SHA256SUMS); `shasum -a 256 -c SHA256SUMS` in `lean/` checks that a copy of the
-repository has the certified sources.
+in `lean/SHA256SUMS` on `main`; `shasum -a 256 -c SHA256SUMS` in `lean/` checks that a copy of `main` has the
+certified sources. On the branch `lean-v4.36`, [`lean/SHA256SUMS`](../lean/SHA256SUMS) lists the hashes of that
+branch's files, which differ from the certified ones only for `Basic.lean` and `Brown.lean`
+([`lean/README.md`](../lean/README.md#branch-lean-v436)).
 
 ## `lake build` and the Comparator
 

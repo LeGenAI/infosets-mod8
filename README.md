@@ -50,7 +50,9 @@ trees, which Corollary 6.5 uses (`lean/CodingTheoryLib/research/InfoSetsMod8/Spa
 
 ## Formal verification (`lean/`)
 
-Lean `leanprover/lean4:v4.29.0-rc6`, Mathlib `1ea3462986d06c85c98fb18c10082274043405e4`. In `lean/`:
+Lean `leanprover/lean4:v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (Mathlib v4.36.0) on this branch
+(`lean-v4.36`); the certified sources on `main` use Lean `v4.29.0-rc6` and Mathlib `1ea3462` (see
+[`lean/README.md`](lean/README.md#branch-lean-v436)). In `lean/`:
 
 ```
 lake exe cache get
