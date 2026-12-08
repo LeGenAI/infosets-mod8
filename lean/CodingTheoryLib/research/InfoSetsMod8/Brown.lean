@@ -127,8 +127,8 @@ theorem sum_code_add {β : Type*} [AddCommMonoid β] {D : Code n} {x0 : Word n} 
   · intro x hx
     simp only [mem_filter, mem_univ, true_and] at hx ⊢
     exact D.add_mem hx hx0
-  · intro x _; simp only; rw [add_assoc, word_add_self, add_zero]
-  · intro x _; simp only; rw [add_assoc, word_add_self, add_zero]
+  · intro x _; rw [add_assoc, word_add_self, add_zero]
+  · intro x _; rw [add_assoc, word_add_self, add_zero]
   · intro x _; rfl
 
 theorem sum_span_single {β : Type*} [AddCommMonoid β] {w : Word n} (hw : w ≠ 0) (g : Word n → β) :

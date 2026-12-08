@@ -5,7 +5,7 @@ package InfoSetsMod8 where
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4" @ "1ea3462986d06c85c98fb18c10082274043405e4"
+  "https://github.com/leanprover-community/mathlib4" @ "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" -- Mathlib v4.36.0
 
 /-- Every formalised result of the paper, restated and proved (`ComparatorChallenges/InfoSetsMod8Solution.lean`). -/
 @[default_target]

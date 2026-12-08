@@ -88,7 +88,7 @@ theorem mem_dual {C : Code n} {y : Word n} : y ∈ dual C ↔ ∀ x ∈ C, dot x
 
 theorem dual_eq_orthogonal (C : Code n) : dual C = dotForm.orthogonal C := by
   ext y
-  simp only [mem_dual, LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.IsOrtho, dotForm_apply]
+  simp only [mem_dual, LinearMap.BilinForm.mem_orthogonal_iff, dotForm_apply]
 
 theorem finrank_word : finrank (ZMod 2) (Word n) = n := by
   simp
