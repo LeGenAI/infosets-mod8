@@ -1,5 +1,6 @@
 """Self-dual codes: N(C) = 2 N(C\\j) and N(C) = 2 F(C\\j) (mod 16), F = right-hand side of Theorem 1.1 (mod 8).
-Checked on every class of length 2..24 (Harada-Munemasa classification) and every coordinate j."""
+The program checks the congruence modulo 16 on every class of length 2..24 (Harada-Munemasa classification): for
+every coordinate j when n <= 16, and for the three coordinates j = 0, n/2, n-1 when 18 <= n <= 24."""
 import gzip, json, subprocess, sys, math, cmath
 sys.path.insert(0, '.')
 DB = sys.argv[1]  # folder with the files classes-bin-n<length>.jsonl.gz

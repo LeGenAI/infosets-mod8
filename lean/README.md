@@ -28,8 +28,8 @@ that differ from the current numbers.
 * Remark 7.3, last clause (the right-hand side of (1) is unchanged under $C \mapsto C^\perp$): derived from Theorem 1.1
   for $C$ and $C^\perp$ and $N(C^\perp) = N(C)$, not by the direct computation of the remark.
 * Corollary 6.4: derived from Corollary 5.1(a) through the orthonormal rows of $G$ directly, not through Lemma 2.3(a).
-* Remark 5.5(1): the congruence (9) is proved for every integer matrix whose rows are linearly independent modulo 2,
-  without using that the entries are $0$ and $1$.
+* Remark 5.5(1): in the formal statement of the congruence (9) the entries of $G$ are $0$ or $1$ and its rows are
+  linearly independent modulo 2. The proof does not use the hypothesis on the entries.
 
 ## Comparator
 
