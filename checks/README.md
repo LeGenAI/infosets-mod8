@@ -9,6 +9,7 @@ Python 3 (`networkx` for `trees_mod8_check.py`) and a C compiler. Run each progr
 | `examples.py` | Greene's identity and Corollary 5.6 against the Tutte polynomial from its rank expansion, for all codes of length $\le 6$; the examples of Table 1 | Remark 6.8, Table 1 |
 | `verify_mod8_proof.py`, `lemma_hull_check.py` | the lemmas of Section 3 on random codes of length $\le 11$ | Section 3, Remark 6.8 |
 | `example_pairs.py` | the two pairs of codes with equal weight enumerators and different $N \bmod 8$ | Example 5.2 |
+| `tutte_pair_rank2.py` | two binary matroids of rank 2 on 7 elements with the same $b$, $s$, $t$ of Corollary 5.6, with $T_M(i,-i) = -1$ and $1$, and with 11 and 15 bases; everything is computed from the definitions | the example after Corollary 5.6 |
 | `trees_mod8_check.py` | Corollary 6.5 against the matrix-tree theorem, on all connected simple graphs with 2 to 7 vertices and on random multigraphs with loops (`python3 -I trees_mod8_check.py 20000 20261204 12`) | Corollary 6.5 |
 | `sharpness.py` | the residues of $N \bmod 8$ that occur for each hull dimension, over all codes of length $\le 7$ | Remark 7.2 |
 | `duality_check.py` | the invariants of $C^\perp$ in terms of those of $C$ | Remark 7.3 |
