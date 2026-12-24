@@ -64,7 +64,7 @@ The Comparator ([leanprover/comparator](https://github.com/leanprover/comparator
   challenge; in `20261205-spanningtrees`, `20261204-docfix` and `20261203-full`, Greene's theorem (and, in the last
   two, the spanning-tree identity) still entered as named axioms.
 * `CERTIFICATES.md`: all runs.
-* `formal_dag.pdf`: the dependency DAG of the formal proofs (Figure A.1 of the paper).
+* `formal_dag.pdf`: the dependency DAG of the formal proofs.
   `formal_dag.lean` reads the edges off the proof terms (run from `../lean/` after `lake build`:
   `lake env lean ../verification/formal_dag.lean`; output `formal_dag_edges.txt`), and
   `python3 formal_dag_tikz.py 20261205-header` draws them into `formal_dag.tex`, checking that the drawn arrows are exactly

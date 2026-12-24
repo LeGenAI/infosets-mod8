@@ -13,9 +13,9 @@ the results, the logs of the Comparator runs that check it, and the programs of 
 | folder | content | paper |
 |---|---|---|
 | `lean/` | Lean 4 formalisation (54 statements), Comparator challenge, solution and suites | Appendix A |
-| `verification/` | logs of the Comparator runs, dependency DAG of the formal proofs | Appendix A, Figure A.1 |
+| `verification/` | logs of the Comparator runs, dependency DAG of the formal proofs | Appendix A |
 | `checks/` | programs of the computer checks and of the examples | Remark 6.8, Table 1, Examples 5.2 and 7.5, Section 7 |
-| `figures/` | the figures below (`main_results.tex` is the source of the first) | Theorem 1.1, Table 1, Figure A.1 |
+| `figures/` | the figures below (`main_results.tex` is the source of the first) | Theorem 1.1, Table 1, Appendix A |
 
 ## Main results
 
@@ -32,9 +32,9 @@ modulo $8$: $F$ is not an approximation to $N$, and the two are equal only for t
 
 ## Dependencies among the formal proofs
 
-Figure A.1 of the paper, with two more boxes. An arrow points from a box to a box whose formal proofs use one of its
-Lean statements, as read off the proof terms (`verification/formal_dag.lean`). Arrows implied by other arrows are
-omitted, and the thick frame marks Theorem 1.1.
+The boxes are the formalised results of the paper and two auxiliary theorems. An arrow points from a box to a box
+whose formal proofs use one of its Lean statements, as read off the proof terms (`verification/formal_dag.lean`).
+Arrows implied by other arrows are omitted, and the thick frame marks Theorem 1.1.
 
 The colour of a box gives the section of the paper in which its results are stated: green for Theorem 1.1, grey-blue
 for Section 2, orange for Section 3, blue for Section 5, purple for Section 6 and olive for Section 7. A box that names
@@ -46,7 +46,7 @@ statements. The first is Greene's theorem, which Corollary 5.6 uses
 $\tau(\Gamma) = N(\mathcal C(\Gamma))$, that is, the bases of the cycle matroid of a connected graph are its spanning
 trees, which Corollary 6.5 uses (`lean/CodingTheoryLib/research/InfoSetsMod8/SpanningTrees.lean`).
 
-![Dependencies among the formal proofs: Figure A.1 of the paper with the two auxiliary theorems](figures/figureA1_dag.png)
+![Dependencies among the formal proofs: the formalised results of the paper and the two auxiliary theorems](figures/figureA1_dag.png)
 
 ## Formal verification (`lean/`)
 
